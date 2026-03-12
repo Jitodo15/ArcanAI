@@ -44,7 +44,7 @@ export default function AgentFeed({ agents, agentStates, visibleEvents }) {
         </ul>
       </div>
 
-      <div className="h-[46vh] min-h-[320px] overflow-y-auto px-4 py-4 font-mono text-sm lg:px-5">
+      <div aria-live="polite" className="h-[46vh] min-h-[320px] overflow-y-auto px-4 py-4 font-mono text-sm lg:px-5">
         <ul className="space-y-2">
           {visibleEvents.map((event, index) => (
             <li
