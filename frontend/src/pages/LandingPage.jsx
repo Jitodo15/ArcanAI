@@ -83,6 +83,32 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <section className="px-6 py-20 border-t border-border">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-heading mb-4">
+            Ready to optimize your AI presence?
+          </h2>
+          <p className="text-text text-lg mb-8">
+            Join the businesses already taking control of how AI represents their brand.
+          </p>
+          <Link
+            to="/signup"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-white font-semibold text-lg hover:bg-primary-dark transition-colors"
+          >
+            Get Started Free
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
+              <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+            </svg>
+          </Link>
+        </div>
+      </section>
+
+      <footer className="px-6 py-8 border-t border-border text-center">
+        <p className="text-sm text-text">
+          &copy; {new Date().getFullYear()} ArcanAI. All rights reserved.
+        </p>
+      </footer>
     </div>
   )
 }
