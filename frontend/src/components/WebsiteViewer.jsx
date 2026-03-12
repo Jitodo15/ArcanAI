@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const REGION_ANNOTATIONS = [
   {
@@ -26,6 +26,99 @@ const REGION_ANNOTATIONS = [
 
 const COVERAGE_ITEMS = ['GPT ✅', 'Perplexity ❌', 'Gemini ✅', 'Claude ⚠️', 'Copilot ❌']
 const SCREENSHOT_SRC = '/screenshots/dell-analysis.png'
+const LIVE_CHECK_INTERVAL_MS = 420
+
+const LIVE_CHECK_FRAMES = [
+  [
+    {
+      id: 'a',
+      style: { left: '6%', top: '13%', width: '30%', height: '13%' },
+      label: 'Checking hero metadata...',
+      tone: 'emerald',
+    },
+    {
+      id: 'b',
+      style: { left: '49%', top: '24%', width: '24%', height: '12%' },
+      label: 'Validating image alt tags...',
+      tone: 'purple',
+    },
+  ],
+  [
+    {
+      id: 'a',
+      style: { left: '20%', top: '28%', width: '26%', height: '14%' },
+      label: 'Comparing model mentions...',
+      tone: 'purple',
+    },
+    {
+      id: 'b',
+      style: { left: '58%', top: '35%', width: '28%', height: '13%' },
+      label: 'Scanning pricing blocks...',
+      tone: 'red',
+    },
+  ],
+  [
+    {
+      id: 'a',
+      style: { left: '10%', top: '50%', width: '22%', height: '12%' },
+      label: 'Checking Schema.org fields...',
+      tone: 'emerald',
+    },
+    {
+      id: 'b',
+      style: { left: '42%', top: '46%', width: '34%', height: '15%' },
+      label: 'Cross-checking GPT response...',
+      tone: 'amber',
+    },
+  ],
+  [
+    {
+      id: 'a',
+      style: { left: '63%', top: '16%', width: '24%', height: '12%' },
+      label: 'Inspecting product card IDs...',
+      tone: 'purple',
+    },
+    {
+      id: 'b',
+      style: { left: '18%', top: '67%', width: '31%', height: '13%' },
+      label: 'Flagging stale feature copy...',
+      tone: 'amber',
+    },
+  ],
+  [
+    {
+      id: 'a',
+      style: { left: '46%', top: '60%', width: '28%', height: '13%' },
+      label: 'Verifying benchmark visibility...',
+      tone: 'emerald',
+    },
+    {
+      id: 'b',
+      style: { left: '8%', top: '34%', width: '25%', height: '12%' },
+      label: 'Reading structured pricing...',
+      tone: 'red',
+    },
+  ],
+]
+
+const LIVE_TONE_CLASSES = {
+  emerald: {
+    border: 'border-emerald-400/90',
+    label: 'bg-emerald-500/95 text-white',
+  },
+  red: {
+    border: 'border-red-400/90',
+    label: 'bg-red-500/95 text-white',
+  },
+  amber: {
+    border: 'border-amber-300/90',
+    label: 'bg-amber-300/95 text-slate-900',
+  },
+  purple: {
+    border: 'border-primary/90',
+    label: 'bg-primary/95 text-white',
+  },
+}
 
 function RegionOverlay({ annotation, isActive }) {
   return (
@@ -46,7 +139,20 @@ function RegionOverlay({ annotation, isActive }) {
 
 export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, activeAnnotations }) {
   const [useFallbackStage, setUseFallbackStage] = useState(false)
+  const [liveFrameIndex, setLiveFrameIndex] = useState(0)
   const isActive = id => activeAnnotations.includes(id)
+
+  useEffect(() => {
+    if (!scanStarted) return undefined
+    // Keep bounding boxes moving throughout scan to make analysis feel active.
+    const intervalId = setInterval(() => {
+      setLiveFrameIndex(prev => (prev + 1) % LIVE_CHECK_FRAMES.length)
+    }, LIVE_CHECK_INTERVAL_MS)
+
+    return () => clearInterval(intervalId)
+  }, [scanStarted])
+
+  const liveChecks = LIVE_CHECK_FRAMES[liveFrameIndex]
 
   return (
     <section className="rounded-2xl border border-border bg-surface p-4 lg:p-5">
@@ -94,9 +200,28 @@ export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, ac
             {/* The scan line intentionally animates once at scan start to signal kickoff. */}
             <div
               className={`pointer-events-none absolute left-0 right-0 h-1 bg-primary/90 shadow-[0_0_22px_rgba(170,59,255,0.95)] ${
-                scanStarted ? 'animate-[scanline_3s_ease-out_1_forwards]' : 'opacity-0'
+                scanStarted ? 'animate-[scanline_2s_ease-out_1_forwards]' : 'opacity-0'
               }`}
             />
+
+            {/* Continuous moving check boxes add persistent activity beyond static annotations. */}
+            {scanStarted &&
+              liveChecks.map(check => {
+                const tone = LIVE_TONE_CLASSES[check.tone]
+                return (
+                  <div
+                    key={check.id}
+                    style={check.style}
+                    className={`pointer-events-none absolute rounded-lg border-2 ${tone.border} transition-all duration-350 ease-out`}
+                  >
+                    <div
+                      className={`absolute -top-9 left-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold shadow-md backdrop-blur-sm ${tone.label}`}
+                    >
+                      {check.label}
+                    </div>
+                  </div>
+                )
+              })}
 
             {REGION_ANNOTATIONS.map(annotation => (
               <RegionOverlay key={annotation.id} annotation={annotation} isActive={isActive(annotation.id)} />

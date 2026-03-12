@@ -19,6 +19,7 @@ const DEMO_BASELINE = {
   companyName: 'Dell',
   websiteUrl: 'dell.com',
 }
+const TIMING_MULTIPLIER = 0.6
 
 const FEED_EVENTS = [
   { agent: 'scout', delay: 900, line: '🔍 Scout is analyzing {website}...', annotation: 'scan-line' },
@@ -76,7 +77,8 @@ export default function AnalysisPage() {
 
     // Schedule each feed line on a cumulative timeline so the visual rhythm stays deterministic.
     FEED_EVENTS.forEach((event, index) => {
-      elapsed += event.delay
+      // Speed up the feed rhythm for a higher-energy demo pass.
+      elapsed += Math.round(event.delay * TIMING_MULTIPLIER)
       const timeoutId = setTimeout(() => {
         setVisibleCount(index + 1)
 
@@ -104,13 +106,13 @@ export default function AnalysisPage() {
     timeoutIds.push(
       setTimeout(() => {
         setAgentStates(AGENT_ORDER.reduce((acc, id) => ({ ...acc, [id]: 'done' }), {}))
-      }, elapsed + 500),
+      }, elapsed + 300),
     )
 
     timeoutIds.push(
       setTimeout(() => {
         setPhase('dashboard')
-      }, elapsed + 1700),
+      }, elapsed + 900),
     )
 
     return () => timeoutIds.forEach(clearTimeout)
