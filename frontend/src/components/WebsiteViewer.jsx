@@ -88,7 +88,7 @@ export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, ac
             ))}
 
             <div
-              className={`absolute left-[56%] top-[58%] rounded-xl border border-red-400/80 bg-slate-950/90 p-4 text-sm text-white shadow-xl transition-all duration-500 ${
+              className={`absolute left-[56%] top-[58%] rounded-xl border border-red-400/80 bg-slate-950/90 p-4 text-sm text-white shadow-xl ring-1 ring-red-400/40 transition-all duration-500 ${
                 isActive('pricing-mismatch') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
               }`}
             >
