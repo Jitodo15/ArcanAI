@@ -134,7 +134,7 @@ export default function AnalysisPage() {
             : 'opacity-100 translate-y-0 relative'
         }`}
       >
-        <div className="grid gap-6 lg:grid-cols-5">
+        <div className="mx-auto grid max-w-[1500px] gap-6 lg:grid-cols-5 lg:gap-8">
           <div className="lg:col-span-3">
             <WebsiteViewer
               websiteUrl={websiteUrl}
