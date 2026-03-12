@@ -1,8 +1,15 @@
+import { Routes, Route } from 'react-router-dom'
+import LandingPage from './pages/LandingPage'
+import SignupPage from './pages/SignupPage'
+import OnboardingPage from './pages/OnboardingPage'
+
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bg">
-      <h1 className="text-4xl font-bold text-text-heading">ArcanAI</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/onboarding" element={<OnboardingPage />} />
+    </Routes>
   )
 }
 
