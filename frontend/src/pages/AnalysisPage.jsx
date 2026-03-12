@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import WebsiteViewer from '../components/WebsiteViewer'
 import AgentFeed from '../components/AgentFeed'
 import AIODashboard from '../components/AIODashboard'
+import ModelPromptRush from '../components/ModelPromptRush'
 
 const AGENT_ORDER = ['scout', 'secretShopper', 'verifier', 'benchmarker', 'analyst']
 
@@ -20,6 +21,7 @@ const DEMO_BASELINE = {
   websiteUrl: 'dell.com',
 }
 const TIMING_MULTIPLIER = 0.35
+const MODEL_PHASE_DURATION_MS = 4600
 
 const FEED_EVENTS = [
   { agent: 'scout', delay: 900, line: '🔍 Scout is analyzing {website}...', annotation: 'scan-line' },
@@ -31,7 +33,7 @@ const FEED_EVENTS = [
   { agent: 'secretShopper', delay: 1000, line: '🕵️ Secret Shopper querying ChatGPT: "best laptops under $1000"' },
   { agent: 'secretShopper', delay: 700, line: '🕵️ ChatGPT response received — Dell XPS 15 mentioned ✅' },
   { agent: 'secretShopper', delay: 950, line: '🕵️ Secret Shopper querying Perplexity: "best laptops under $1000"' },
-  { agent: 'secretShopper', delay: 800, line: '🕵️ Perplexity response — Dell XPS not mentioned ❌', annotation: 'coverage-indicators' },
+  { agent: 'secretShopper', delay: 800, line: '🕵️ Perplexity response — Dell XPS not mentioned ❌' },
   { agent: 'secretShopper', delay: 1000, line: '🕵️ Secret Shopper querying Gemini: "best business laptops 2026"' },
   { agent: 'secretShopper', delay: 750, line: '🕵️ Gemini response — Dell Latitude mentioned ✅, accurate ✅' },
   { agent: 'secretShopper', delay: 950, line: '🕵️ Secret Shopper querying Claude: "best laptops under $1000"' },
@@ -111,8 +113,14 @@ export default function AnalysisPage() {
 
     timeoutIds.push(
       setTimeout(() => {
-        setPhase('dashboard')
+        setPhase('models')
       }, elapsed + 500),
+    )
+
+    timeoutIds.push(
+      setTimeout(() => {
+        setPhase('dashboard')
+      }, elapsed + 500 + MODEL_PHASE_DURATION_MS),
     )
 
     return () => timeoutIds.forEach(clearTimeout)
@@ -133,6 +141,8 @@ export default function AnalysisPage() {
         className={`transition-all duration-700 ${
           phase === 'dashboard'
             ? 'opacity-0 -translate-y-4 pointer-events-none absolute inset-x-6 lg:inset-x-8'
+            : phase === 'models'
+            ? 'opacity-0 -translate-y-4 pointer-events-none absolute inset-x-6 lg:inset-x-8'
             : 'opacity-100 translate-y-0 relative'
         }`}
       >
@@ -149,6 +159,16 @@ export default function AnalysisPage() {
             <AgentFeed agents={AGENTS} agentStates={agentStates} visibleEvents={visibleEvents} />
           </div>
         </div>
+      </div>
+
+      <div
+        className={`transition-all duration-500 ${
+          phase === 'models'
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-4 pointer-events-none h-0 overflow-hidden'
+        }`}
+      >
+        {phase === 'models' && <ModelPromptRush companyName={companyName} />}
       </div>
 
       <div

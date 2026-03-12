@@ -24,7 +24,6 @@ const REGION_ANNOTATIONS = [
   },
 ]
 
-const COVERAGE_ITEMS = ['GPT ✅', 'Perplexity ❌', 'Gemini ✅', 'Claude ⚠️', 'Copilot ❌']
 const SCREENSHOT_SRC = '/screenshots/dell-analysis.png'
 const LIVE_CHECK_INTERVAL_MS = 420
 
@@ -239,20 +238,6 @@ export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, ac
               </div>
             </div>
 
-            <div
-              className={`absolute left-[60%] top-[32%] flex flex-wrap gap-2 transition-all duration-500 ${
-                isActive('coverage-indicators') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-              }`}
-            >
-              {COVERAGE_ITEMS.map(item => (
-                <span
-                  key={item}
-                  className="rounded-md border border-white/25 bg-slate-900/85 px-2 py-1 text-xs font-semibold text-white"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </div>
