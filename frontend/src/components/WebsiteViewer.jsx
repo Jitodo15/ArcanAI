@@ -25,7 +25,7 @@ const REGION_ANNOTATIONS = [
 ]
 
 const COVERAGE_ITEMS = ['GPT ✅', 'Perplexity ❌', 'Gemini ✅', 'Claude ⚠️', 'Copilot ❌']
-const SCREENSHOT_SRC = '/screenshots/Screenshot 2026-03-12 at 1.50.54 PM.png'
+const SCREENSHOT_SRC = '/screenshots/dell-analysis.png'
 
 function RegionOverlay({ annotation, isActive }) {
   return (
