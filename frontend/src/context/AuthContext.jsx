@@ -22,6 +22,8 @@ export function AuthProvider({ children }) {
   )
 }
 
+// This hook intentionally shares context helpers from the same module as the provider.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
   if (!context) throw new Error('useAuth must be used within AuthProvider')

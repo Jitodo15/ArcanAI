@@ -156,7 +156,11 @@ export default function AnalysisPage() {
             : 'opacity-0 translate-y-6 pointer-events-none h-0 overflow-hidden'
         }`}
       >
-        {phase === 'dashboard' && <AIODashboard companyName={companyName} websiteUrl={websiteUrl} />}
+        {phase === 'dashboard' && (
+          <div className="mx-auto max-w-[1200px]">
+            <AIODashboard companyName={companyName} websiteUrl={websiteUrl} />
+          </div>
+        )}
       </div>
     </div>
   )
