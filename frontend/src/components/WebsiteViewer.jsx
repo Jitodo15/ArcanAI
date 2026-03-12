@@ -65,7 +65,7 @@ export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, ac
           </div>
         </div>
 
-        <div className="relative h-[64vh] min-h-[480px] overflow-y-auto rounded-lg border border-border bg-slate-200/70">
+        <div className="relative max-h-[64vh] overflow-y-auto rounded-lg border border-border bg-slate-200/70">
           <div className="relative mx-auto w-full max-w-[1200px]">
             {!useFallbackStage ? (
               <img
