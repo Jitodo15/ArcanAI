@@ -19,7 +19,7 @@ const DEMO_BASELINE = {
   companyName: 'Dell',
   websiteUrl: 'dell.com',
 }
-const TIMING_MULTIPLIER = 0.6
+const TIMING_MULTIPLIER = 0.35
 
 const FEED_EVENTS = [
   { agent: 'scout', delay: 900, line: '🔍 Scout is analyzing {website}...', annotation: 'scan-line' },
@@ -106,13 +106,13 @@ export default function AnalysisPage() {
     timeoutIds.push(
       setTimeout(() => {
         setAgentStates(AGENT_ORDER.reduce((acc, id) => ({ ...acc, [id]: 'done' }), {}))
-      }, elapsed + 300),
+      }, elapsed + 180),
     )
 
     timeoutIds.push(
       setTimeout(() => {
         setPhase('dashboard')
-      }, elapsed + 900),
+      }, elapsed + 500),
     )
 
     return () => timeoutIds.forEach(clearTimeout)
