@@ -1,37 +1,17 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function OnboardingPage() {
+  const navigate = useNavigate()
   const { user, setOnboardingData } = useAuth()
   const [websiteUrl, setWebsiteUrl] = useState('')
   const [companyName, setCompanyName] = useState('')
-  const [submitted, setSubmitted] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
     setOnboardingData(companyName, websiteUrl)
-    setSubmitted(true)
-  }
-
-  if (submitted) {
-    return (
-      <div className="min-h-[calc(100vh-65px)] flex items-center justify-center px-6 py-12">
-        <div className="text-center max-w-md">
-          <div className="w-16 h-16 rounded-full bg-accent-bg text-primary flex items-center justify-center mx-auto mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-          </div>
-          <h1 className="text-3xl font-bold text-text-heading mb-3">You're all set!</h1>
-          <p className="text-text text-lg">
-            Your analysis for <span className="font-semibold text-text-heading">{companyName}</span> is ready to begin.
-          </p>
-          <p className="text-text mt-2 text-sm">
-            Next step: Release the swarm of agents (coming soon)
-          </p>
-        </div>
-      </div>
-    )
+    navigate('/analysis')
   }
 
   return (
