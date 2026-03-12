@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const REGION_ANNOTATIONS = [
   {
     id: 'schema-good',
@@ -23,6 +25,7 @@ const REGION_ANNOTATIONS = [
 ]
 
 const COVERAGE_ITEMS = ['GPT ✅', 'Perplexity ❌', 'Gemini ✅', 'Claude ⚠️', 'Copilot ❌']
+const SCREENSHOT_SRC = '/screenshots/Screenshot 2026-03-12 at 1.50.54 PM.png'
 
 function RegionOverlay({ annotation, isActive }) {
   return (
@@ -42,6 +45,7 @@ function RegionOverlay({ annotation, isActive }) {
 }
 
 export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, activeAnnotations }) {
+  const [useFallbackStage, setUseFallbackStage] = useState(false)
   const isActive = id => activeAnnotations.includes(id)
 
   return (
@@ -62,19 +66,30 @@ export default function WebsiteViewer({ websiteUrl, companyName, scanStarted, ac
         </div>
 
         <div className="relative h-[64vh] min-h-[480px] overflow-y-auto rounded-lg border border-border bg-slate-200/70">
-          <div className="relative mx-auto h-[1200px] w-full max-w-[1200px] bg-gradient-to-b from-slate-300 to-slate-400 p-6">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.4),_transparent_55%)]" />
-            <div className="relative z-10 grid grid-cols-3 gap-4">
-              {Array.from({ length: 12 }).map((_, index) => (
-                <div key={index} className="h-36 rounded-lg bg-white/70 shadow-sm" />
-              ))}
-            </div>
-            <div className="relative z-10 mt-8 text-center text-2xl font-bold tracking-wide text-slate-700">
-              dell.com
-            </div>
-            <div className="relative z-10 mt-2 text-center text-sm text-slate-700/80">
-              Placeholder screenshot surface for annotation choreography
-            </div>
+          <div className="relative mx-auto w-full max-w-[1200px]">
+            {!useFallbackStage ? (
+              <img
+                src={SCREENSHOT_SRC}
+                alt="Website screenshot under analysis"
+                className="block w-full h-auto"
+                onError={() => setUseFallbackStage(true)}
+              />
+            ) : (
+              <div className="relative h-[1200px] w-full bg-gradient-to-b from-slate-300 to-slate-400 p-6">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.4),_transparent_55%)]" />
+                <div className="relative z-10 grid grid-cols-3 gap-4">
+                  {Array.from({ length: 12 }).map((_, index) => (
+                    <div key={index} className="h-36 rounded-lg bg-white/70 shadow-sm" />
+                  ))}
+                </div>
+                <div className="relative z-10 mt-8 text-center text-2xl font-bold tracking-wide text-slate-700">
+                  dell.com
+                </div>
+                <div className="relative z-10 mt-2 text-center text-sm text-slate-700/80">
+                  Placeholder screenshot surface for annotation choreography
+                </div>
+              </div>
+            )}
 
             {/* The scan line intentionally animates once at scan start to signal kickoff. */}
             <div
