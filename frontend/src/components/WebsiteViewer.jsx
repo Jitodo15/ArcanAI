@@ -33,7 +33,7 @@ function RegionOverlay({ annotation, isActive }) {
       }`}
     >
       <div
-        className={`absolute -top-9 left-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold text-white shadow-md ${annotation.labelClass}`}
+        className={`absolute -top-9 left-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold text-white shadow-md backdrop-blur-sm ${annotation.labelClass}`}
       >
         {annotation.label}
       </div>
