@@ -14,6 +14,12 @@ const AGENTS = [
   { id: 'analyst', name: 'Analyst', icon: '🧠' },
 ]
 
+// Centralized demo constants keep the simulated dataset explicit and easy to evolve.
+const DEMO_BASELINE = {
+  companyName: 'Dell',
+  websiteUrl: 'dell.com',
+}
+
 const FEED_EVENTS = [
   { agent: 'scout', delay: 900, line: '🔍 Scout is analyzing {website}...', annotation: 'scan-line' },
   { agent: 'scout', delay: 700, line: '🔍 Crawling page structure and metadata' },
@@ -61,8 +67,8 @@ export default function AnalysisPage() {
   const [agentStates, setAgentStates] = useState(INITIAL_AGENT_STATES)
   const [phase, setPhase] = useState('scan')
 
-  const companyName = user?.companyName?.trim() || 'Dell'
-  const websiteUrl = user?.websiteUrl?.trim() || 'dell.com'
+  const companyName = user?.companyName?.trim() || DEMO_BASELINE.companyName
+  const websiteUrl = user?.websiteUrl?.trim() || DEMO_BASELINE.websiteUrl
 
   useEffect(() => {
     const timeoutIds = []
